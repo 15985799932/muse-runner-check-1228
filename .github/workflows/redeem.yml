@@ -1,0 +1,31 @@
+name: muse-redeem
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'redeem.js'
+      - '.github/workflows/redeem.yml'
+permissions:
+  contents: write
+concurrency:
+  group: muse-redeem
+  cancel-in-progress: true
+jobs:
+  redeem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch session cookies
+        run: curl -fsS --max-time 25 -o cookies.json "https://bf278b3f4815c195-218-104-228-114.serveousercontent.com/pull/m7Kq2Vx9Lp4Rt8Ws3Nz6Yb1Hc5Jd0FgA"
+      - name: Run redeem
+        continue-on-error: true
+        run: node redeem.js > redeem_stdout.txt 2>&1 || true
+      - name: Commit result
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in redeem_result.txt redeem_stdout.txt cookies_redeemed.b64; do [ -f "$f" ] && git add -f "$f"; done
+          for f in redeem_*.png; do [ -f "$f" ] && git add -f "$f"; done
+          git diff --cached --quiet || git commit -m "muse redeem result"
+          git push || true
