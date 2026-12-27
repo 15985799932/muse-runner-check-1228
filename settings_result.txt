@@ -104,17 +104,16 @@ USAGE_COUNT 0
 REDEEM_COUNT 0
 FINAL_URL https://muse.ai/
 LOGS
-200 GET /api/consent/status :: {"datr":"RGwxaxLGOhLCzk3Gt_ywc5rX","needs_cookie_consent":false}
+200 GET /api/consent/status :: {"datr":"hmwxa0Vhht_JYlP0kO7AXQwM","needs_cookie_consent":false}
 200 POST /api/hatch/stateful-sharing :: {"enabled":true}
-200 POST /api/falco :: {"success":true,"accepted":6}
-200 POST /api/marketing/x-marketing/pixel/context :: {"can_serve":{"google_ads_muse":false,"google_floodlight_muse_campaign_manager":false,"google_floodlight_muse_dv360":false,"snapchat_muse":false,"tiktok_muse":false,"google_ads_muse_business":false,"google_floodlight_muse_business":false,"linkedin_muse_business":false,"tiktok_muse_business":false,"x_muse_business":false,"bing_muse_business":false,"reddit_muse_business":false},"__cci":"FQAREiIVABkFGA1NZXRhRG90QWlIb3N0GBBhYnJhX2hhdGNoX3N0ZWZpGDRBQlJBU3RlZmlNdXNlWE1hcmtldGluZ1BpeGVsQ29udHJvbGxlci5nZW5HZXRDb250ZXh0AA==.AasIs9FKyN2jWkNMLCogEO_LNl_Jee78HiJwgXDyOFpC0Lwt"}
+200 POST /api/falco :: {"success":true,"accepted":5}
+200 POST /api/falco :: {"success":true,"accepted":1}
 200 POST /api/hatch/vm/wake :: {"status":"wake_requested"}
-200 GET /api/hatch/trpc/links.getLinkShimInfo :: {"result":{"data":{"linkReactDefaultHash":"AUDrGxZVKzxs3TsQdTfoOpHNS3vyqn_V23RsOEbIW9WNfviqjs1RZINUfhYK9LTy4xNee4i4fdpfqzHruD-XJqNBrYcHOnbwDKHe71Zxhg553eYu4OkTWTJygNsE0cYF8ChauQ","linkshimEncParam":"h","linkshimURLParam":"u","linkshimHost":"l.meta.ai","linkshimPath":"/","linkReactInterstitialHash":"AUCXkv5sICFKu8zo3F4P4U1ScT2IpoXNCQXwJJx4XZUfYVu_w17JzeLK9KqkvhzemVf4Kukzaw5-Zgk8wOXQHbY-dowdxISJ-lEY66OuudSaoQ25uiDEMZFGR_94_e3wjOvFPQ"}}}
+200 POST /api/marketing/x-marketing/pixel/context :: {"can_serve":{"google_ads_muse":false,"google_floodlight_muse_campaign_manager":false,"google_floodlight_muse_dv360":false,"snapchat_muse":false,"tiktok_muse":false,"google_ads_muse_business":false,"google_floodlight_muse_business":false,"linkedin_muse_business":false,"tiktok_muse_business":false,"x_muse_business":false,"bing_muse_business":false,"reddit_muse_business":false},"__cci":"FQAREiIVABkFGA1NZXRhRG90QWlIb3N0GBBhYnJhX2hhdGNoX3N0ZWZpGDRBQlJBU3RlZmlNdXNlWE1hcmtldGluZ1BpeGVsQ29udHJvbGxlci5nZW5HZXRDb250ZXh0AA==.AasIs9FKyN2jWkNMLCogEO_LNl_Jee78HiJwgXDyOFpC0PbJ"}
+200 GET /api/hatch/trpc/links.getLinkShimInfo :: {"result":{"data":{"linkReactDefaultHash":"AUCAI8YrLRxPsNwV5P5FHX9biuNHN88tXYNXQO34ll62ox6pRDtl7AwD4_aH5_Ukkh4kk4lIcF50qnE8C7seU8D2irz9D8otRvaPbsNh4USTVEiak8xNwq2Y0yKMfbzm2rWX2A","linkshimEncParam":"h","linkshimURLParam":"u","linkshimHost":"l.meta.ai","linkshimPath":"/","linkReactInterstitialHash":"AUAPPx5hCev7sDepd82HKxnnH-BVojS1VcznX2hGp3ni4nwY5J7a27riSzv6UBVEvq3yk5mU0_vlPb6uTxzllTjHAIXkA2Wc8so6xjQ3PBSz0BQ93PLD7ED-vQxoBWYh93IAfw"}}}
 200 POST /api/hatch/promotion-status?key=windows_app_upsell_20261214 :: {"show":false,"introduced_at_ms":1798399725000}
 200 POST /api/hatch/peer-invites/pending :: {"items":[]}
 200 POST /api/hatch/promotion-status?key=chrome_extension_card_20261117 :: {"show":false,"introduced_at_ms":1798399725000}
 200 POST /api/hatch/promotion-status?key=chrome_extension_upsell_20261110 :: {"show":false,"introduced_at_ms":1798399725000}
-200 POST /api/falco :: {"success":true,"accepted":22}
-200 POST /api/falco :: {"success":true,"accepted":25}
-200 POST /api/falco :: {"success":true,"accepted":9}
-200 POST /api/falco :: {"success":true,"accepted":18}
+200 POST /api/falco :: {"success":true,"accepted":27}
+200 POST /api/falco :: {"success":true,"accepted":11}
