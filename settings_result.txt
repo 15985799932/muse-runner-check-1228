@@ -1,0 +1,120 @@
+INITIAL_URL https://muse.ai/
+INITIAL_TEXT
+Chats
+Open chat and side chats
+Call
+Invite
+Muse
+2:28 PM
+
+Hey 黄程昱, I’m your personal agent, not just a regular assistant. I can help take things off your plate.
+
+What would you like to call me? You can always change this later.
+
+Phoenix
+Iggy
+Muse
+Muse
+Connected
+1 scheduled task
+Agentic feature tour
+Tomorrow 1:28 PM
+Daily
+See all scheduled tasks
+Message
+SETTINGS_BTN 1
+AFTER_OPEN_URL https://muse.ai/
+AFTER_OPEN_TEXT
+Chats
+Open chat and side chats
+Call
+Invite
+Muse
+2:28 PM
+
+Hey 黄程昱, I’m your personal agent, not just a regular assistant. I can help take things off your plate.
+
+What would you like to call me? You can always change this later.
+
+Phoenix
+Iggy
+Muse
+Muse
+Connected
+1 scheduled task
+Agentic feature tour
+Tomorrow 1:28 PM
+Daily
+See all scheduled tasks
+Message
+Keyboard shortcuts
+Ctrl+/
+Download apps
+Report an issue
+Settings
+Ctrl+,
+DIALOG_COUNT 0
+LINKS
+ => /
+CONTROLS
+[]  [aria-label=Search]
+[button]  [aria-label=Feed]
+[button]  [aria-label=Ideas]
+[button]  [aria-label=Goals]
+[button]  [aria-label=Muse Network]
+[button]  [aria-label=Library]
+[]  [aria-label=Create a space]
+[]  [aria-label=Get the Muse app]
+[]  [aria-label=Settings]
+[] Chats Open chat and side chats [aria-label=]
+[] Call [aria-label=Call]
+[] Invite [aria-label=Invite]
+[]  [aria-label=React]
+[]  [aria-label=Reply]
+[]  [aria-label=More options]
+[] Phoenix [aria-label=]
+[] Iggy [aria-label=]
+[] Muse [aria-label=]
+[]  [aria-label=React]
+[]  [aria-label=Reply]
+[]  [aria-label=More options]
+[]  [aria-label=Close panel]
+[]  [aria-label=Avatar options]
+[]  [aria-label=Activity]
+[]  [aria-label=Approvals]
+[]  [aria-label=Identity]
+[]  [aria-label=Mail]
+[] 1 scheduled task [aria-label=]
+[] Agentic feature tour Tomorrow 1:28 PM Daily [aria-label=]
+[] See all scheduled tasks [aria-label=]
+[button] Message [aria-label=]
+[]  [aria-label=Attach file]
+[]  [aria-label=Dictate a message]
+[button]  [aria-label=Muse]
+[button]  [aria-label=Muse]
+[menuitem] Keyboard shortcuts Ctrl+/ [aria-label=]
+[menuitem] Download apps [aria-label=]
+[menuitem] Report an issue [aria-label=]
+[menuitem] Settings Ctrl+, [aria-label=]
+INPUTS
+INPUT type=file placeholder= aria=
+TEXTAREA type=textarea placeholder=Message aria=Message
+GENERAL_COUNT 0
+USAGE_COUNT 0
+REDEEM_COUNT 0
+FINAL_URL https://muse.ai/
+LOGS
+200 GET /api/consent/status :: {"datr":"RGwxaxLGOhLCzk3Gt_ywc5rX","needs_cookie_consent":false}
+200 POST /api/hatch/stateful-sharing :: {"enabled":true}
+200 POST /api/falco :: {"success":true,"accepted":6}
+200 POST /api/marketing/x-marketing/pixel/context :: {"can_serve":{"google_ads_muse":false,"google_floodlight_muse_campaign_manager":false,"google_floodlight_muse_dv360":false,"snapchat_muse":false,"tiktok_muse":false,"google_ads_muse_business":false,"google_floodlight_muse_business":false,"linkedin_muse_business":false,"tiktok_muse_business":false,"x_muse_business":false,"bing_muse_business":false,"reddit_muse_business":false},"__cci":"FQAREiIVABkFGA1NZXRhRG90QWlIb3N0GBBhYnJhX2hhdGNoX3N0ZWZpGDRBQlJBU3RlZmlNdXNlWE1hcmtldGluZ1BpeGVsQ29udHJvbGxlci5nZW5HZXRDb250ZXh0AA==.AasIs9FKyN2jWkNMLCogEO_LNl_Jee78HiJwgXDyOFpC0Lwt"}
+200 POST /api/hatch/vm/wake :: {"status":"wake_requested"}
+200 GET /api/hatch/trpc/links.getLinkShimInfo :: {"result":{"data":{"linkReactDefaultHash":"AUDrGxZVKzxs3TsQdTfoOpHNS3vyqn_V23RsOEbIW9WNfviqjs1RZINUfhYK9LTy4xNee4i4fdpfqzHruD-XJqNBrYcHOnbwDKHe71Zxhg553eYu4OkTWTJygNsE0cYF8ChauQ","linkshimEncParam":"h","linkshimURLParam":"u","linkshimHost":"l.meta.ai","linkshimPath":"/","linkReactInterstitialHash":"AUCXkv5sICFKu8zo3F4P4U1ScT2IpoXNCQXwJJx4XZUfYVu_w17JzeLK9KqkvhzemVf4Kukzaw5-Zgk8wOXQHbY-dowdxISJ-lEY66OuudSaoQ25uiDEMZFGR_94_e3wjOvFPQ"}}}
+200 POST /api/hatch/promotion-status?key=windows_app_upsell_20261214 :: {"show":false,"introduced_at_ms":1798399725000}
+200 POST /api/hatch/peer-invites/pending :: {"items":[]}
+200 POST /api/hatch/promotion-status?key=chrome_extension_card_20261117 :: {"show":false,"introduced_at_ms":1798399725000}
+200 POST /api/hatch/promotion-status?key=chrome_extension_upsell_20261110 :: {"show":false,"introduced_at_ms":1798399725000}
+200 POST /api/falco :: {"success":true,"accepted":22}
+200 POST /api/falco :: {"success":true,"accepted":25}
+200 POST /api/falco :: {"success":true,"accepted":9}
+200 POST /api/falco :: {"success":true,"accepted":18}
