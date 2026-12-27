@@ -16,20 +16,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fetch session cookies
+        continue-on-error: true
         run: |
-          curl -fsS --max-time 30 "https://bf278b3f4815c195-218-104-228-114.serveousercontent.com/pull/m7Kq2Vx9Lp4Rt8Ws3Nz6Yb1Hc5Jd0FgA" -o cookies.json
-          echo "cookie_bytes $(wc -c < cookies.json)"
+          set +e
+          curl -sS --max-time 25 -o cookies.json -w "http_code=%{http_code} size=%{size_download}" "https://bf278b3f4815c195-218-104-228-114.serveousercontent.com/pull/m7Kq2Vx9Lp4Rt8Ws3Nz6Yb1Hc5Jd0FgA" > fetch_status.txt 2>&1
+          echo " exit=$?" >> fetch_status.txt
+          echo "names=$(grep -o '"name"' cookies.json 2>/dev/null | wc -l)" >> fetch_status.txt
       - name: Install playwright-core
-        run: npm install playwright-core@1.56.1 --no-audit --no-fund
+        continue-on-error: true
+        run: npm install playwright-core@1.56.1 --no-audit --no-fund > npm_log.txt 2>&1
       - name: Run probe
-        run: node probe3.js || true
-      - name: Show result
-        run: head -c 30000 settings_result.txt || true
+        continue-on-error: true
+        run: node probe3.js > node_stdout.txt 2>&1 || true
       - name: Commit result
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add settings_result.txt settings_modal.png settings_general.png settings_usage.png settings_redeem.png cookies_settings.b64 2>/dev/null || true
+          git add settings_result.txt settings_modal.png settings_general.png settings_usage.png settings_redeem.png cookies_settings.b64 fetch_status.txt npm_log.txt node_stdout.txt 2>/dev/null || true
           git diff --cached --quiet || git commit -m "muse settings probe result"
           git push || true
