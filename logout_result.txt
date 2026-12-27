@@ -1,0 +1,45 @@
+DIALOG_CONTROLS ["General","Browser","Connectors","Wallet","Secure store","Permissions","Messaging channels","Devices","Data controls","Voice and avatar","Help & support","Legal info","Log out","","Meta Account\nPassword, security, personal details","Upgrade","Language","","",""]
+LOGOUT_EL 1
+AFTER_CLICK_BUTTONS ["Download apps","Log in","","Use another account","","Log in","Download apps",""]
+URL_AFTER https://muse.ai/
+BODY_AFTER
+Download apps
+A promotion for the desktop app is open. It offers a download and a close button.
+Muse, AI that gets it done for you
+Muse
+, AI that
+gets it done for you
+Log into Muse
+M
+Muse
+3********6@q*.com
+Log in
+Use another account
+Learn more
+Built around your whole life
+
+Give Muse a goal or task and it handles the rest, from saving money and improving your health to smart shopping and helping you strengthen your relationships.
+
+Every user receives their own cloud computer for collaboration with their Muse.
+
+Muse Secure VM is a persistent, isolated Linux computer with a full browser that you and your agent can use to complete tasks, allowing you to intervene at any point. It's your computer and your browser, with the storage, CPU, and memory to handle real work.
+
+Personal, capable and effortless
+
+Muse takes on real tasks, and it does them better because it knows you. Chat with your agent using the Muse app on mobile, desktop or directly in WhatsApp, by message or with voice mode.
+
+Stay in control of what your agent does
+
+Approve actions your agent takes on your behalf before they happen, like sending emails and making purchases. See a complete audit trail of everything your agent has done (and what it's planning to do).
+
+An agent you can trust, with options you control
+
+Meta built Muse from the ground up to be safe, secure, and private.
+Your Muse runs on its own dedicated Secure Virtual Machine, protected by layers of defense, and it checks with you before important actions 
+LOGS
+200 POST /api/auth/save-account :: 
+200 POST /api/logout :: {"success":true}
+201 POST /api/auth/native/restart :: {"csrf_token":"wAeJsEtxs456HHb2IpTWUoyTvu3pyZDuUJIqwjMW01Q","flow_state":"started","tos":{"clause":[{"text":"By creating a Meta account, you agree to our "},{"text":"terms","token":"terms"},{"text":" and "},{"text":"policies","token":"policies"},{"text":". We'll add Muse to Accounts Center and "},{"text":"combine and use your info","token":"linking_disclosure"},{"text":" across accounts. Muse shares a summary of your interests to inform the personalization of content and ads on Meta Company Products. You can turn this off in connector settings."}],"groups":[{"token":"terms","kind":"documents","title":"Review terms","documents":[{"label":"Meta Terms of Service","url":"https://www.facebook.com/terms/"},{"label":"Meta AI Terms of Service","url":"https://www.facebook.com/legal/ai-terms/"},{"label":"MPT Supplemental Terms","url":"https://www.meta.com/legal/supplemental-terms-of-service/"}]},{"token":"policies","kind":"documents","title":"Review policies","documents":[{"label":"Meta Privacy Policy","url":"https://www.facebook.com/privacy/policy/"},{"label":"MPT Supplemental Policy","url":"https://www.meta.com/legal/privacy-policy/"}]},{"token":"linking_disclosure","kind":"disclosure","ti
+202 POST /api/auth/caa-events :: {"accepted":1}
+OLD_COOKIE_API 401 {"error":"Authentication required"}
+OLD_COOKIE_URL https://muse.ai/
