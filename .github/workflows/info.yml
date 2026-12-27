@@ -1,33 +1,27 @@
-name: muse-info
+name: muse-logout
 on:
   push:
     branches: [main]
     paths:
-      - 'invite_info.js'
+      - 'logout.js'
       - '.github/workflows/info.yml'
 permissions:
   contents: write
 jobs:
-  info:
+  logout:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Fetch session cookies
         run: curl -fsS --max-time 25 -o cookies.json "https://e52cb684927f68ba-218-104-228-114.serveousercontent.com/pull/m7Kq2Vx9Lp4Rt8Ws3Nz6Yb1Hc5Jd0FgA"
-      - name: Get invite info
+      - name: Log out and verify session invalid
         continue-on-error: true
-        run: node invite_info.js > invite_stdout.txt 2>&1 || true
-      - name: Commit result
+        run: node logout.js > logout_stdout.txt 2>&1 || true
+      - name: Commit result only
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in invite_result.txt invite_stdout.txt cookies_final.b64 invite_dialog.png balance_final.png; do [ -f "$f" ] && git add -f "$f"; done
-          git diff --cached --quiet || git commit -m "muse invite info result"
+          for f in logout_result.txt logout_stdout.txt logout_after.png; do [ -f "$f" ] && git add -f "$f"; done
+          git diff --cached --quiet || git commit -m "muse logout result"
           git push || true
-      - name: Try to make repository private
-        continue-on-error: true
-        run: |
-          code=$(curl -sS -o /tmp/patch_resp.json -w "%{http_code}" -X PATCH -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/15985799932/muse-runner-check-1228 -d '{"private":true}')
-          echo "PATCH_STATUS $code"
-          head -c 400 /tmp/patch_resp.json || true
