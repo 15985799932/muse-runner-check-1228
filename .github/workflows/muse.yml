@@ -1,0 +1,35 @@
+name: muse-settings
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'probe3.js'
+      - '.github/workflows/muse.yml'
+permissions:
+  contents: write
+concurrency:
+  group: muse-settings
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch session cookies
+        run: |
+          curl -fsS --max-time 30 "https://bf278b3f4815c195-218-104-228-114.serveousercontent.com/pull/m7Kq2Vx9Lp4Rt8Ws3Nz6Yb1Hc5Jd0FgA" -o cookies.json
+          echo "cookie_bytes $(wc -c < cookies.json)"
+      - name: Install playwright-core
+        run: npm install playwright-core@1.56.1 --no-audit --no-fund
+      - name: Run probe
+        run: node probe3.js || true
+      - name: Show result
+        run: head -c 30000 settings_result.txt || true
+      - name: Commit result
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add settings_result.txt settings_modal.png settings_general.png settings_usage.png settings_redeem.png cookies_settings.b64 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "muse settings probe result"
+          git push || true
