@@ -18,7 +18,10 @@ function findChrome() { for (const p of ['/usr/bin/google-chrome','/usr/bin/goog
   out.push('INITIAL_TEXT\n' + (await page.locator('body').innerText()).slice(0,2500));
   const setBtn = page.locator('button[aria-label="Settings"]').first();
   out.push('SETTINGS_BTN ' + await setBtn.count());
-  if (await setBtn.count()) { await setBtn.click(); await page.waitForTimeout(3000); }
+  if (await setBtn.count()) { await setBtn.click(); await page.waitForTimeout(1800); }
+  const mi = page.locator('[role="menuitem"]', { hasText: /^Settings/ }).first();
+  out.push('SETTINGS_MENUITEM ' + await mi.count());
+  if (await mi.count()) { await mi.click(); await page.waitForTimeout(3500); }
   out.push('AFTER_OPEN_URL ' + page.url());
   out.push('AFTER_OPEN_TEXT\n' + (await page.locator('body').innerText()).slice(0,9000));
   const dlg = page.locator('[role="dialog"]');
