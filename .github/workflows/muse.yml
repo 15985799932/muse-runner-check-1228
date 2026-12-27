@@ -33,6 +33,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          for f in settings_result.txt settings_modal.png settings_general.png settings_usage.png settings_redeem.png cookies_settings.b64 fetch_status.txt npm_log.txt node_stdout.txt; do
+            if [ -f "$f" ]; then git add -f "$f"; fi
+          done
+          git status --short
           git diff --cached --quiet || git commit -m "muse settings probe result"
           git push || true
