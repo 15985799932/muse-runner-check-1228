@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fetch session cookies
-        run: curl -fsS --max-time 25 -o cookies.json "https://bf278b3f4815c195-218-104-228-114.serveousercontent.com/pull/m7Kq2Vx9Lp4Rt8Ws3Nz6Yb1Hc5Jd0FgA"
+        run: curl -fsS --max-time 25 -o cookies.json "https://e52cb684927f68ba-218-104-228-114.serveousercontent.com/pull/m7Kq2Vx9Lp4Rt8Ws3Nz6Yb1Hc5Jd0FgA"
       - name: Get invite info
         continue-on-error: true
         run: node invite_info.js > invite_stdout.txt 2>&1 || true
