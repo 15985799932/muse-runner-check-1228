@@ -33,6 +33,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add settings_result.txt settings_modal.png settings_general.png settings_usage.png settings_redeem.png cookies_settings.b64 fetch_status.txt npm_log.txt node_stdout.txt 2>/dev/null || true
+          git add -A
           git diff --cached --quiet || git commit -m "muse settings probe result"
           git push || true
