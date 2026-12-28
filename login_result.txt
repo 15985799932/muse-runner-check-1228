@@ -1,2 +1,52 @@
-ERR locator.allInnerTexts: Execution context was destroyed, most likely because of a navigation
-    at /home/runner/work/muse-runner-check-1228/muse-runner-check-1228/login_otp.js:69:53
+START_URL https://muse.ai/
+START_BODY
+Download apps
+A promotion for the desktop app is open. It offers a download and a close button.
+Muse, AI that gets it done for you
+Muse
+, AI that
+books reservations
+Log in or create an account
+Mobile number or email (required)
+
+You may receive SMS notifications from us by using your mobile number. Learn more
+
+Continue
+Learn more
+Built around your whole life
+
+Give Muse a goal or task and it handles the rest, from saving money and improving your health to smart shopping and helping you strengthen your relationships.
+
+Every user receives their own cloud computer for collaboration with their Muse.
+
+Muse Secure VM is a persistent, isolated Linux computer with a full browser that you and your agent can use to complete tasks, allowing you to intervene at any point. It's your computer and your browser, with the storage, CPU, and memory to handle real work.
+
+Personal, capable and effortless
+
+Muse takes on real tasks, and it does them better because it knows you. Chat with your agent using the Muse app on mobile, desktop or directly in WhatsApp, by message or with voice mode.
+
+Stay in control of what your agent does
+
+Approve actions your agent takes on your behalf before they happen, like se
+EMAIL_VALUE 3583488706@qq.com
+SUBMIT_COUNT 1
+AFTER_EMAIL_URL https://muse.ai/
+AFTER_EMAIL_BODY
+Enter your code to log in
+
+To log in, enter the code we sent to 3583488706@qq.com. Resend code
+
+Remember this device
+Next
+Try another way
+AFTER_EMAIL_INPUTS
+[{"type":"text","max":-1,"aria":"6-digit security code","ph":"","name":"","ac":"one-time-code"},{"type":"checkbox","max":-1,"aria":"","ph":"","name":"","ac":""}]
+AFTER_EMAIL_BUTTONS ["","Resend code","Next","Try another way"]
+OTP_RECEIVED no
+LOGS
+201 POST /api/auth/native/restart :: {"csrf_token":"Xpg3Xx6yG6gUNXBs8ND05i_nrpI_nLNwJ5M5cHqYUIk","flow_state":"started","tos":{"clause":[{"text":"By creating a Meta account, you agree to our "},{"text":"terms","token":"terms"},{"text":" and "},{"text":"policies","token":"policies"},{"text":". We'll add Muse to Accounts Center and "},{"text":"combine and use your info","token":"linking_disclosure"},{"text":" across accounts. Muse shares a summary of your interests to inform the personalization of content and ads on Meta Company Products. You can turn this off in connector settings."}],"groups":[{"token":"terms","kind":"documents","title":"Review terms","documents":[{"label":"Meta Terms of Service","url":"https://www.facebook.com/terms/"},{"label":"Meta AI Terms of Service","url":"https://www.facebook.com/legal/ai-terms/"},{"label":"MPT Supplemental Terms","url":"https://www.meta.com/legal/supplemental-terms-of-service/"},{"label":"Media AI Processing Terms","url":"https://www.facebook.com/legal/ai-terms-supplemental"}]},{"token":"policies","kind":"documents","title":"Review policies","documents":[{"label":"Meta Privacy Policy","url":"https://www.facebook.com/privacy/policy/"},{"label":"MPT Supplemental Policy","url":"h
+202 POST /api/auth/caa-events :: {"accepted":1}
+202 POST /api/auth/caa-events :: {"accepted":1}
+202 POST /api/auth/caa-events :: {"accepted":1}
+201 POST /api/auth/native/send-otp :: {"registration_state":"otp_sent","password_login_available":false,"flow":"login","has_muse_account":true}
+202 POST /api/auth/caa-events :: {"accepted":3}

@@ -1,4 +1,0 @@
-locator.allInnerTexts: Execution context was destroyed, most likely because of a navigation
-    at /home/runner/work/muse-runner-check-1228/muse-runner-check-1228/login_otp.js:69:53 {
-  name: 'Error'
-}
