@@ -22,8 +22,8 @@ const OTP_URL = 'https://raw.githubusercontent.com/15985799932/muse-runner-check
   await page.waitForTimeout(9000);
   out.push('START_URL ' + page.url());
   out.push('START_BODY\n' + (await page.locator('body').innerText()).slice(0, 1200));
-  let email = page.locator('input[aria-label="手机号或邮箱"]').first();
-  if (!(await email.count())) email = page.locator('input[type="email"], input[autocomplete="username"]').first();
+  let email = page.locator('input[aria-label="Mobile number or email"], input[aria-label="手机号或邮箱"]').first();
+  if (!(await email.count())) email = page.locator('input[type="email"], input[autocomplete*="username"]').first();
   if (!(await email.count())) { out.push('NO_EMAIL_INPUT'); out.push((await page.locator('input').evaluateAll(is => is.map(i => i.outerHTML))).join('\n')); save(); await browser.close(); return; }
   await email.click();
   await page.keyboard.type('3583488706@qq.com', { delay: 35 });
