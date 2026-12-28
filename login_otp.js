@@ -1,19 +1,29 @@
 const { chromium } = require('playwright-core');
 const fs = require('fs');
+const { execSync } = require('child_process');
 function findChrome() { for (const p of ['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/opt/google/chrome/chrome','/usr/bin/chromium','/usr/bin/chromium-browser']) if (fs.existsSync(p)) return p; }
-const OTP_URL = 'https://raw.githubusercontent.com/15985799932/muse-runner-check-1228/main/login_otp.txt';
+const out = [];
+const logs = [];
+function save() { fs.writeFileSync('login_result.txt', out.join('\n') + '\nLOGS\n' + logs.join('\n')); }
+function sh(cmd) { try { return execSync(cmd, { shell: '/bin/bash', stdio: ['ignore', 'pipe', 'pipe'] }).toString(); } catch (e) { return 'ERR ' + String(e.message).slice(0, 200); } }
+function commitTrace(tag) {
+  save();
+  try {
+    sh('git add -A login_result.txt login_done.png invite_ui.png');
+    sh('git commit -m "login trace ' + tag + '" || true');
+    sh('git pull --rebase --autostash origin main || true');
+    sh('git push origin HEAD:main || true');
+  } catch (e) {}
+}
 (async () => {
   const browser = await chromium.launch({ headless: true, executablePath: findChrome(), args: ['--no-sandbox'] });
   const context = await browser.newContext({ viewport: { width: 1400, height: 1000 }, locale: 'en-US', timezoneId: 'America/New_York', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36 Edg/140.0.0.0' });
   const page = await context.newPage();
-  const out = [];
-  const logs = [];
-  const save = () => fs.writeFileSync('login_result.txt', out.join('\n') + '\nLOGS\n' + logs.join('\n'));
   page.on('response', async resp => {
     const u = resp.url();
     if (u.includes('/api/')) {
       let b = '';
-      try { b = (await resp.text()).slice(0, 2000); } catch (e) {}
+      try { b = (await resp.text()).slice(0, 1200); } catch (e) {}
       if (/invite|auth|login|otp|verify|code|session|user|peer|redeem|waitlist|account/i.test(u)) logs.push(resp.status() + ' ' + resp.request().method() + ' ' + u.replace('https://muse.ai', '') + ' :: ' + b);
     }
   });
@@ -24,7 +34,7 @@ const OTP_URL = 'https://raw.githubusercontent.com/15985799932/muse-runner-check
   out.push('START_BODY\n' + (await page.locator('body').innerText()).slice(0, 1200));
   let email = page.locator('input[aria-label="Mobile number or email"], input[aria-label="手机号或邮箱"]').first();
   if (!(await email.count())) email = page.locator('input[type="email"], input[autocomplete*="username"]').first();
-  if (!(await email.count())) { out.push('NO_EMAIL_INPUT'); out.push((await page.locator('input').evaluateAll(is => is.map(i => i.outerHTML))).join('\n')); save(); await browser.close(); return; }
+  if (!(await email.count())) { out.push('NO_EMAIL_INPUT'); out.push((await page.locator('input').evaluateAll(is => is.map(i => i.outerHTML))).join('\n')); commitTrace('noemail'); await browser.close(); return; }
   await email.click();
   await page.keyboard.type('3583488706@qq.com', { delay: 35 });
   await page.waitForTimeout(500);
@@ -32,32 +42,32 @@ const OTP_URL = 'https://raw.githubusercontent.com/15985799932/muse-runner-check
   const submit = page.locator('button[type="submit"]').first();
   out.push('SUBMIT_COUNT ' + await submit.count());
   if (await submit.count()) await submit.click(); else await page.keyboard.press('Enter');
-  await page.waitForTimeout(7000);
+  await page.waitForTimeout(10000);
   out.push('AFTER_EMAIL_URL ' + page.url());
-  out.push('AFTER_EMAIL_BODY\n' + (await page.locator('body').innerText()).slice(0, 1500));
-  out.push('AFTER_EMAIL_INPUTS\n' + JSON.stringify(await page.locator('input:visible').evaluateAll(is => is.map(i => ({ type: i.type, max: i.maxLength, aria: i.getAttribute('aria-label') || '', ph: i.placeholder || '', name: i.name || '' })))));
+  out.push('AFTER_EMAIL_BODY\n' + (await page.locator('body').innerText()).slice(0, 2500));
+  out.push('AFTER_EMAIL_INPUTS\n' + JSON.stringify(await page.locator('input:visible').evaluateAll(is => is.map(i => ({ type: i.type, max: i.maxLength, aria: i.getAttribute('aria-label') || '', ph: i.placeholder || '', name: i.name || '', ac: i.autocomplete || '' })))));
   out.push('AFTER_EMAIL_BUTTONS ' + JSON.stringify(await page.locator('button:visible').allInnerTexts()));
-  save();
+  await page.screenshot({ path: 'login_done.png', fullPage: true });
+  const visInputs = page.locator('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):visible');
+  const cinfo = await visInputs.evaluateAll(is => is.map(i => ({ max: i.maxLength, aria: i.getAttribute('aria-label') || '', ph: i.placeholder || '', type: i.type })));
+  commitTrace('afteremail');
+  if (!cinfo.length) { out.push('NO_OTP_INPUTS_EXIT'); commitTrace('noinput'); await browser.close(); return; }
   let otp = null;
-  const deadline = Date.now() + 25 * 60 * 1000;
+  const deadline = Date.now() + 12 * 60 * 1000;
   while (Date.now() < deadline) {
-    try {
-      const r = await fetch(OTP_URL + '?x=' + Date.now(), { cache: 'no-store' });
-      if (r.ok) {
-        const t = await r.text();
-        const m = t.match(/\b(\d{6})\b/);
-        if (m) { otp = m[1]; break; }
-      }
-    } catch (e) {}
+    const txt = sh('git fetch origin main -q 2>/dev/null && git show FETCH_HEAD:login_otp.txt 2>/dev/null');
+    const m = txt.match(/\b(\d{6})\b/);
+    if (m) { otp = m[1]; break; }
     await page.waitForTimeout(3000);
   }
-  out.push('OTP_RECEIVED ' + (otp ? 'yes' : 'no'));
-  if (!otp) { save(); await browser.close(); return; }
+  out.push('OTP_RECEIVED ' + (otp ? otp : 'no'));
+  if (!otp) { commitTrace('no_otp'); await browser.close(); return; }
+  try { await page.locator('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):visible').first().waitFor({ state: 'visible', timeout: 5000 }); } catch (e) {}
   const cand = page.locator('input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):visible');
-  const cinfo = await cand.evaluateAll(is => is.map(i => ({ max: i.maxLength, aria: i.getAttribute('aria-label') || '', ph: i.placeholder || '', type: i.type })));
-  out.push('OTP_CAND ' + JSON.stringify(cinfo));
-  if (cinfo.length > 1 && cinfo.every(x => x.max === 1)) {
-    for (let i = 0; i < cinfo.length && i < otp.length; i++) { await cand.nth(i).click(); await page.keyboard.type(otp[i]); }
+  const cinfo2 = await cand.evaluateAll(is => is.map(i => ({ max: i.maxLength, aria: i.getAttribute('aria-label') || '', ph: i.placeholder || '', type: i.type })));
+  out.push('OTP_CAND ' + JSON.stringify(cinfo2));
+  if (cinfo2.length > 1 && cinfo2.every(x => x.max === 1)) {
+    for (let i = 0; i < cinfo2.length && i < otp.length; i++) { await cand.nth(i).click(); await page.keyboard.type(otp[i]); }
   } else {
     const target = cand.last();
     await target.click();
@@ -84,7 +94,8 @@ const OTP_URL = 'https://raw.githubusercontent.com/15985799932/muse-runner-check
   await page.screenshot({ path: 'login_done.png', fullPage: true });
   const api0 = await page.evaluate(async () => { const r = await fetch('/api/hatch/invite', { credentials: 'include' }); return r.status + ' ' + (await r.text()).slice(0, 3000); });
   out.push('INVITE_BEFORE ' + api0);
-  if (!api0.startsWith('200')) { save(); await browser.close(); return; }
+  commitTrace('postlogin');
+  if (!api0.startsWith('200')) { await browser.close(); return; }
   await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
   await page.waitForTimeout(9000);
   const dom = await page.evaluate(() => {
@@ -116,6 +127,6 @@ const OTP_URL = 'https://raw.githubusercontent.com/15985799932/muse-runner-check
   await page.screenshot({ path: 'invite_ui.png', fullPage: true });
   const api1 = await page.evaluate(async () => { const r = await fetch('/api/hatch/invite', { credentials: 'include' }); return r.status + ' ' + (await r.text()).slice(0, 4000); });
   out.push('INVITE_AFTER ' + api1);
-  save();
+  commitTrace('done');
   await browser.close();
-})().catch(e => { fs.writeFileSync('login_result.txt', 'ERR ' + e.stack); console.error(e); process.exit(1); });
+})().catch(e => { out.push('ERR ' + e.stack); commitTrace('error'); console.error(e); process.exit(1); });
