@@ -1,0 +1,35 @@
+START_URL https://muse.ai/
+START_BODY
+Download apps
+A promotion for the desktop app is open. It offers a download and a close button.
+Muse, AI that gets it done for you
+Muse
+, AI that
+books reservations
+Log in or create an account
+Mobile number or email (required)
+
+You may receive SMS notifications from us by using your mobile number. Learn more
+
+Continue
+Learn more
+Built around your whole life
+
+Give Muse a goal or task and it handles the rest, from saving money and improving your health to smart shopping and helping you strengthen your relationships.
+
+Every user receives their own cloud computer for collaboration with their Muse.
+
+Muse Secure VM is a persistent, isolated Linux computer with a full browser that you and your agent can use to complete tasks, allowing you to intervene at any point. It's your computer and your browser, with the storage, CPU, and memory to handle real work.
+
+Personal, capable and effortless
+
+Muse takes on real tasks, and it does them better because it knows you. Chat with your agent using the Muse app on mobile, desktop or directly in WhatsApp, by message or with voice mode.
+
+Stay in control of what your agent does
+
+Approve actions your agent takes on your behalf before they happen, like se
+NO_EMAIL_INPUT
+<input data-slot="input" class="placeholder:text-text-secondary text-text-primary w-full min-w-0 -outline-offset-1 focus-visible:outline disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 py-2.5 rounded-16 text-body bg-fill-secondary-elevated rounded-20 h-[54px] px-4" aria-label="Mobile number or email" placeholder="Mobile number or email" autocomplete="username webauthn" inputmode="email" aria-invalid="false" value="">
+LOGS
+201 POST /api/auth/native/restart :: {"csrf_token":"WOfzzwyjVagUWa0PDXFV0e6yxIw_xztjwiFFbL69jNg","flow_state":"started","tos":{"clause":[{"text":"By creating a Meta account, you agree to our "},{"text":"terms","token":"terms"},{"text":" and "},{"text":"policies","token":"policies"},{"text":". We'll add Muse to Accounts Center and "},{"text":"combine and use your info","token":"linking_disclosure"},{"text":" across accounts. Muse shares a summary of your interests to inform the personalization of content and ads on Meta Company Products. You can turn this off in connector settings."}],"groups":[{"token":"terms","kind":"documents","title":"Review terms","documents":[{"label":"Meta Terms of Service","url":"https://www.facebook.com/terms/"},{"label":"Meta AI Terms of Service","url":"https://www.facebook.com/legal/ai-terms/"},{"label":"MPT Supplemental Terms","url":"https://www.meta.com/legal/supplemental-terms-of-service/"}]},{"token":"policies","kind":"documents","title":"Review policies","documents":[{"label":"Meta Privacy Policy","url":"https://www.facebook.com/privacy/policy/"},{"label":"MPT Supplemental Policy","url":"https://www.meta.com/legal/privacy-policy/"}]},{"token":"linking_disclosure","kind":"disclosure","title":"How we use your info across profiles and devices","body":"Having everything in the same Meta Account makes it easier to manage your settings, log in and switch between profiles. You can move profiles and devices out of your Meta Account anytime.\n\nYour posts, friends, followers and messages won’t be automatically carried over into your new profile.\n\nWhat this means for you\n\nIf you allow us to combine and use your info across profiles, devices and tools in this Meta Account on different Meta Company Products, here’s what we will provide:\n\nMore personalized experiences\n\n• If we show you ads, like in Stories or Reels, we’ll personalize them for you and others and measure how they perform. If you have Muse, it will share a summary of your interests to inform the personalization 
+202 POST /api/auth/caa-events :: {"accepted":1}
