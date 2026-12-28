@@ -1,27 +1,27 @@
-name: muse-logout
+name: muse-login
 on:
   push:
     branches: [main]
     paths:
-      - 'logout.js'
+      - 'login_otp.js'
       - '.github/workflows/info.yml'
 permissions:
   contents: write
 jobs:
-  logout:
+  login:
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch session cookies
-        run: curl -fsS --max-time 25 -o cookies.json "https://e52cb684927f68ba-218-104-228-114.serveousercontent.com/pull/m7Kq2Vx9Lp4Rt8Ws3Nz6Yb1Hc5Jd0FgA"
-      - name: Log out and verify session invalid
+      - name: Log in with OTP and inspect invite
         continue-on-error: true
-        run: node logout.js > logout_stdout.txt 2>&1 || true
+        run: node login_otp.js > login_stdout.txt 2>&1 || true
       - name: Commit result only
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in logout_result.txt logout_stdout.txt logout_after.png; do [ -f "$f" ] && git add -f "$f"; done
-          git diff --cached --quiet || git commit -m "muse logout result"
+          for f in login_result.txt login_stdout.txt login_done.png invite_ui.png; do [ -f "$f" ] && git add -f "$f"; done
+          git diff --cached --quiet || git commit -m "muse login result"
+          git pull --rebase --autostash origin main || true
           git push || true
